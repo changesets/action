@@ -1,4 +1,3 @@
-import fs from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import artifact from "@actions/artifact";
@@ -23,7 +22,7 @@ export const BumpLevels = {
 } as const;
 
 export async function getVersionsByDirectory(cwd: string) {
-  let { packages } = await getPackages(cwd);
+  const { packages } = await getPackages(cwd);
   return new Map(packages.map((x) => [x.dir, x.packageJson.version]));
 }
 
@@ -31,10 +30,10 @@ export async function getChangedPackages(
   cwd: string,
   previousVersions: Map<string, string>,
 ) {
-  let { packages } = await getPackages(cwd);
-  let changedPackages = new Set<Package>();
+  const { packages } = await getPackages(cwd);
+  const changedPackages = new Set<Package>();
 
-  for (let pkg of packages) {
+  for (const pkg of packages) {
     const previousVersion = previousVersions.get(pkg.dir);
     if (previousVersion !== pkg.packageJson.version) {
       changedPackages.add(pkg);
@@ -113,7 +112,7 @@ export function sortTheThings(
 export function isErrorWithCode(err: unknown, code: string) {
   return (
     typeof err === "object" &&
-    err !== null &&
+    err != null &&
     "code" in err &&
     err.code === code
   );

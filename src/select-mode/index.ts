@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import artifact from "@actions/artifact";
 import * as core from "@actions/core";
-import readChangesetState from "../readChangesetState.ts";
+import { readChangesetState } from "../readChangesetState.ts";
 import {
   execChangesetsCli,
   getOptionalInput,
@@ -111,7 +111,7 @@ async function readPublishPlan(publishPlanPath: string): Promise<PublishPlan> {
 
   if (
     typeof plan !== "object" ||
-    plan === null ||
+    plan == null ||
     !("version" in plan) ||
     typeof plan.version !== "number" ||
     !("plan" in plan) ||

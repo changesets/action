@@ -1,4 +1,4 @@
-import * as github from "@actions/github";
+import type * as github from "@actions/github";
 import { getReleasePlan } from "@changesets/get-release-plan";
 import type {
   ComprehensiveRelease,

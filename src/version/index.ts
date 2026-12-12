@@ -28,7 +28,7 @@ async function main() {
   const pushWithGitCli = core.getBooleanInput("push-with-git-cli");
 
   // Validations
-  if (prDraft !== undefined && prDraft !== "always" && prDraft !== "create") {
+  if (prDraft != null && prDraft !== "always" && prDraft !== "create") {
     throw new Error(`Invalid pr-draft input: ${prDraft}`);
   }
   const github = new GitHub({

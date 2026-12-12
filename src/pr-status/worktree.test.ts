@@ -105,7 +105,7 @@ Add pkg-a
     };
 
     await using worktree = await getPullRequestWorktree(
-      context satisfies PullRequestContext as PullRequestContext,
+      context satisfies PullRequestContext,
       checkoutRepo,
     );
 

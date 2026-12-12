@@ -48,8 +48,8 @@ jobs:
       - parallel:
           - name: Test
             run: node --run test
-          - name: Typecheck
-            run: node --run typecheck
+          - name: Lint & Typecheck
+            run: node --run lint
           - name: Format
             run: node --run format
 
