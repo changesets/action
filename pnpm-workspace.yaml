@@ -10,13 +10,14 @@ overrides:
   lightningcss: "-" # we do not bundle any css
   postcss: "-" # we do not bundle any css
   rolldown: 1.4.0
-  "gopd": "npm:@nolyfill/gopd@^1"
-  "is-date-object": "npm:@nolyfill/is-date-object@^1"
-  "is-symbol": "npm:@nolyfill/is-symbol@^1"
-  "isarray": "npm:@nolyfill/isarray@^1"
-  "safe-buffer": "npm:@nolyfill/safe-buffer@^1"
-  "typedarray.prototype.slice": "npm:@nolyfill/typedarray.prototype.slice@^1"
-  "which-typed-array": "npm:@nolyfill/which-typed-array@^1"
+  bare-fs: "-" # garbage included in tar-stream for no reason
+  gopd: "npm:@nolyfill/gopd@^1"
+  is-date-object: "npm:@nolyfill/is-date-object@^1"
+  is-symbol: "npm:@nolyfill/is-symbol@^1"
+  isarray: "npm:@nolyfill/isarray@^1"
+  safe-buffer: "npm:@nolyfill/safe-buffer@^1"
+  typedarray.prototype.slice: "npm:@nolyfill/typedarray.prototype.slice@^1"
+  which-typed-array: "npm:@nolyfill/which-typed-array@^1"
 
 shellEmulator: true
 trustPolicy: no-downgrade
