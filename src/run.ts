@@ -380,7 +380,10 @@ export async function runVersion({
         "utf8",
       );
 
-      const entry = getChangelogEntry(changelogContents, pkg.packageJson.version);
+      const entry = getChangelogEntry(
+        changelogContents,
+        pkg.packageJson.version,
+      );
       return {
         highestLevel: entry.highestLevel,
         private: !!pkg.packageJson.private,
