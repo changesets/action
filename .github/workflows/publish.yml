@@ -33,7 +33,8 @@ jobs:
 
       - name: Select mode
         id: select-mode
-        uses: ./select-mode
+        # `$/` would run a fresh download of this repo, which lacks the `dist/` built above
+        uses: ./select-mode # zizmor: ignore[self-repository]
 
   version:
     name: Version
@@ -62,7 +63,8 @@ jobs:
 
       - name: Create or update release pull request
         id: changesets
-        uses: ./version
+        # `$/` would run a fresh download of this repo, which lacks the `dist/` built above
+        uses: ./version # zizmor: ignore[self-repository]
         with:
           github-token: ${{ steps.bot-auth.outputs.token }}
           script: pnpm bump
@@ -92,7 +94,8 @@ jobs:
           permission-contents: write # to bypass branch and tag protection rules (release.ts)
 
       - name: Publish to marketplace
-        uses: ./publish
+        # `$/` would run a fresh download of this repo, which lacks the `dist/` built above
+        uses: ./publish # zizmor: ignore[self-repository]
         with:
           github-token: ${{ steps.bot-auth.outputs.token }}
           script: pnpm release
