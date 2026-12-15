@@ -1,9 +1,9 @@
 name: CI
 
 on:
-  pull_request: # merge queue is required so all commits on target branches trigger this workflow
+  pull_request:
 
-  # despite lack of the push event trigger here
+  # merge queue is required so all commits on target branches trigger this workflow despite lack of the push event trigger here
   merge_group:
     branches:
       - main
