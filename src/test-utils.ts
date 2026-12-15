@@ -124,7 +124,7 @@ async function runGitHttpBackend(
     REQUEST_METHOD: request.method ?? "GET",
     SERVER_PROTOCOL: `HTTP/${request.httpVersion}`,
   };
-  if (request.headers["content-type"] !== undefined) {
+  if (request.headers["content-type"] != null) {
     env.CONTENT_TYPE = request.headers["content-type"];
   }
 

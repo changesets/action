@@ -1,6 +1,7 @@
 name: Release PR
 
 on:
+  # zizmor: ignore[dangerous-triggers]
   issue_comment:
     types: [created]
 

@@ -181,6 +181,7 @@ describe("GitHub", () => {
     const repository = repositoryFixture.path;
 
     for (const remote of [firstRemote, secondRemote]) {
+      // oxlint-disable-next-line eslint/no-await-in-loop
       await git(repository, [
         "config",
         "--add",
@@ -196,6 +197,7 @@ describe("GitHub", () => {
     );
 
     for (const remote of [firstRemote, secondRemote]) {
+      // oxlint-disable-next-line eslint/no-await-in-loop
       await expectReleaseBranch(remote, repository);
       expectRequestsToUseToken(remote, actionToken);
     }

@@ -18,11 +18,11 @@ const switchToMaybeExistingBranch = async (
   branch: string,
   options: GitOptions,
 ) => {
-  let { stderr } = await getExecOutput("git", ["checkout", branch], {
+  const { stderr } = await getExecOutput("git", ["checkout", branch], {
     ignoreReturnCode: true,
     ...options,
   });
-  let isCreatingBranch = !stderr
+  const isCreatingBranch = !stderr
     .toString()
     .includes(`Switched to a new branch '${branch}'`);
   if (isCreatingBranch) {
@@ -138,7 +138,7 @@ export class GitHub {
     const extraHeaderKeys = new Set([`http.${this.serverUrl}/.extraheader`]);
     for (const remoteUrl of stdout.split(/\r?\n/)) {
       const httpUrl = getHttpUrl(remoteUrl);
-      if (httpUrl !== undefined) {
+      if (httpUrl != null) {
         extraHeaderKeys.add(`http.${httpUrl}.extraheader`);
       }
     }

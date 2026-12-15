@@ -1,6 +1,6 @@
 import * as core from "@actions/core";
 import { GitHub } from "./github.ts";
-import readChangesetState from "./readChangesetState.ts";
+import { readChangesetState } from "./readChangesetState.ts";
 import { runPublish, runVersion } from "./run.ts";
 import {
   getOptionalInput,
@@ -42,7 +42,7 @@ async function main() {
 
   const pushWithGitCli = core.getBooleanInput("push-with-git-cli");
   const prDraft = getOptionalInput("pr-draft");
-  if (prDraft !== undefined && prDraft !== "always" && prDraft !== "create") {
+  if (prDraft != null && prDraft !== "always" && prDraft !== "create") {
     core.setFailed(`Invalid pr-draft: ${prDraft}`);
     return;
   }
@@ -52,14 +52,14 @@ async function main() {
     pushWithGitCli,
   });
 
-  let { changesets } = await readChangesetState(cwd);
+  const { changesets } = await readChangesetState(cwd);
 
-  let publishScript = core.getInput("publish-script");
-  let hasChangesets = changesets.length !== 0;
+  const publishScript = core.getInput("publish-script");
+  const hasChangesets = changesets.length !== 0;
   const hasNonEmptyChangesets = changesets.some(
     (changeset) => changeset.releases.length > 0,
   );
-  let hasPublishScript = !!publishScript;
+  const hasPublishScript = !!publishScript;
 
   core.setOutput("published", "false");
   core.setOutput("published-packages", "[]");

@@ -66,6 +66,7 @@ async function ensureMergeBase(args: {
   const { cwd, refs, deepenBy = 50 } = args;
 
   while (true) {
+    // oxlint-disable-next-line eslint/no-await-in-loop
     const mergeBase = await git(cwd, ["merge-base", refs.base.local, "HEAD"], {
       throwOnError: false,
     });
@@ -74,13 +75,16 @@ async function ensureMergeBase(args: {
       return mergeBase.stdout.trim();
     }
 
+    // oxlint-disable-next-line eslint/no-await-in-loop
     if (!(await isRepoShallow({ cwd }))) {
       throw new Error(
         `Failed to find merge base between "${refs.base.local}" and HEAD, and the repository is no longer shallow.`,
       );
     }
 
+    // oxlint-disable-next-line eslint/no-await-in-loop
     await deepenRef(cwd, refs.base, deepenBy);
+    // oxlint-disable-next-line eslint/no-await-in-loop
     await deepenRef(cwd, refs.head, deepenBy);
   }
 }

@@ -1,6 +1,6 @@
 import { createFixture } from "fs-fixture";
 import { describe, expect, it } from "vitest";
-import readChangesetState from "./readChangesetState.ts";
+import { readChangesetState } from "./readChangesetState.ts";
 
 const changeset = `---
 "pkg-a": patch
