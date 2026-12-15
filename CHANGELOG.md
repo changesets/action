@@ -1,5 +1,11 @@
 # @changesets/action
 
+## 2.2.0
+
+### Minor Changes
+
+- [#753](https://github.com/changesets/action/pull/753) [`d933a44`](https://github.com/changesets/action/commit/d933a449a02c0513c04f809ac2cdf28fa1b064b1) Thanks [@beeequeue](https://github.com/beeequeue)! - Updated the action's internal packages for frontmatter metadata support
+
 ## 2.1.2
 
 ### Patch Changes
