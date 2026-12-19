@@ -29,6 +29,7 @@
     "@changesets/pre": "^3.0.1",
     "@changesets/read": "^1.1.0",
     "@manypkg/get-packages": "^3.1.0",
+    "@mattbusel/throng-review": "https://github.com/Mattbusel/throng/releases/download/review-npm-v0.2.0/mattbusel-throng-review-0.2.0.tgz",
     "@octokit/core": "^7.0.8",
     "@octokit/plugin-throttling": "^11.0.5",
     "human-id": "^4.2.2",

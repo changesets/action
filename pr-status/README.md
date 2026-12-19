@@ -4,6 +4,8 @@ This action generates the changesets status in PRs, for example, whether it has 
 
 It requires the repo to be checked out, and will automatically fetch the PR head ref into a temporary detached worktree in order to infer the changed files and packages.
 
+When changesets are present, the status links to the first added line at the PR head for up to five changesets. Deletion-only edits and unavailable or oversized patches are skipped.
+
 ## Requirements
 
 - Needs repo checked out
