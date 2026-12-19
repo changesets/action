@@ -6,6 +6,7 @@ import type {
   VersionType,
 } from "@changesets/types";
 import { markdownTable } from "markdown-table";
+import { getSourceLinks } from "./source-links.ts";
 import {
   getNewChangesetTemplateContent,
   getNewChangesetUrl,
@@ -33,7 +34,19 @@ export async function getCommentMessage(context: PullRequestContext) {
   );
 
   if (releasePlan.changesets.length > 0) {
-    return getApproveMessage(context.head.sha, newChangesetUrl, releasePlan);
+    const links = await getSourceLinks(
+      worktree.cwd,
+      worktree.baseRef,
+      context.head.repo.html_url,
+      context.head.sha,
+      releasePlan.changesets,
+    );
+    return getApproveMessage(
+      context.head.sha,
+      newChangesetUrl,
+      releasePlan,
+      links,
+    );
   } else {
     return getAbsentMessage(context.head.sha, newChangesetUrl, releasePlan);
   }
@@ -43,6 +56,7 @@ function getApproveMessage(
   commitSha: string,
   newChangesetUrl: string,
   releasePlan: ReleasePlan,
+  links: string,
 ) {
   return `\
 ### 🦋 Changeset detected
@@ -51,7 +65,7 @@ Latest commit: ${commitSha}
 
 **The changes in this PR will be included in the next version bump.**
 
-${getReleasePlanMessage(releasePlan)}
+${getReleasePlanMessage(releasePlan)}${links}
 
 Not sure what this means? [Click here to learn what changesets are](https://changesets.dev/faq).
 
