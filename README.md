@@ -46,6 +46,21 @@ If using [trusted publishing](https://docs.npmjs.com/trusted-publishers), it's r
 >
 > Setting the `GITHUB_TOKEN` environment variable does not configure the action. This applies whether release changes are pushed using the GitHub API or the Git CLI.
 
+### Git identity for subsequent workflow steps
+
+Since v2, the action uses the GitHub API by default to push release commits and tags. It configures a fallback Git identity only when it needs to create a commit or tag locally. If a later step runs `changeset git-tag` or creates an annotated tag with Git, make sure the runner has a Git identity configured.
+
+For example, add a step before the command that creates the tag.
+
+```yaml
+- name: Configure Git identity
+  run: |
+    git config --local user.name 'github-actions[bot]'
+    git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
+```
+
+A custom release identity also works. If the action itself should push commits and tags with the Git CLI, set `push-with-git-cli: true`.
+
 ### API
 
 <!-- api-start -->
