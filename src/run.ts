@@ -12,6 +12,7 @@ import {
 import { context } from "@actions/github";
 import type { PreState } from "@changesets/types";
 import { type Package, getPackages } from "@manypkg/get-packages";
+import { reportPublishDiagnostics } from "./diagnostics.ts";
 import type { GitHub } from "./github.ts";
 import type { Octokit } from "./octokit.ts";
 import { readChangesetState } from "./readChangesetState.ts";
@@ -163,6 +164,7 @@ export async function runPublish({
   pushGitTags,
   cwd,
 }: PublishOptions): Promise<PublishResult> {
+  await reportPublishDiagnostics();
   const { octokit } = github;
   // Changesets creates annotated tags locally, including when the action pushes those tags through the GitHub API.
   // It might also be important for custom publish scripts to have a valid git user configured.
